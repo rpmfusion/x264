@@ -35,7 +35,7 @@
 Summary: H264/AVC video streams encoder
 Name: x264
 Version: 0.%{api}
-Release: 10%{?gver}%{?dist}
+Release: 11%{?gver}%{?dist}
 # code is under GPLv2+ except for the bundled OpenCL headers
 License: GPL-2.0-or-later and Khronos
 URL: https://www.videolan.org/developers/x264.html
@@ -105,6 +105,9 @@ cp %{SOURCE2} .
 %patch -P11 -p1 -b .opencl
 
 %build
+# Refresh scripts
+cp -pr /usr/lib/rpm/redhat/config.{guess,sub} .
+
 ./configure \
     --enable-lto \
     --host=%{_host} \
@@ -164,6 +167,9 @@ done
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Wed Dec 23 2026 Nicolas Chauvet <kwizart@gmail.com> - 0.165-11.20250608gitb35605ac
+- Refresh config (guess/sub) files
+
 * Fri Aug 21 2026 Leigh Scott <leigh123linux@gmail.com> - 0.165-10.20250608gitb35605ac
 - Rebuild for new ffmpeg
 
